@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DogSwap AI - Character Replacement</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10111b;
+  color: white;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #303044;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 23px; font-weight: bold; color: #a78bfa; }
+.tag { color: #aaa; font-size: 12px; }
+main { max-width: 650px; margin: auto; padding: 25px 18px; }
+h1 { font-size: 32px; margin-bottom: 10px; }
+p { color: #aaa; line-height: 1.6; }
+.card {
+  background: #1c1d2b;
+  padding: 20px;
+  border: 1px solid #34354b;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+h2 { font-size: 18px; margin-top: 0; }
+.upload {
+  display: block;
+  padding: 20px;
+  text-align: center;
+  border: 2px dashed #6652a5;
+  border-radius: 12px;
+  background: #242238;
+  cursor: pointer;
+}
+input[type=file] { display: none; }
+.preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+video { width: 100%; margin-top: 15px; border-radius: 10px; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #8058e8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+.note { font-size: 12px; color: #aaa; }
+#status { margin-top: 15px; color: #c4b5fd; }
+footer { text-align: center; padding: 30px; color: #777; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐕 DogSwap AI</div>
+  <div class="tag">VIDEO CHARACTER REPLACEMENT</div>
+</header>
+
+<main>
+  <h1>Your video. Your characters.</h1>
+  <p>Upload your video, add your character references
+  and prepare your character replacement.</p>
+
+  <section class="card">
+    <h2>1. Upload original video</h2>
+    <label class="upload">
+      🎬<br><br>
+      Tap to select your video
+      <input type="file" id="videoFile" accept="video/*">
+    </label>
+    <video id="videoPreview" controls hidden></video>
+  </section>
+
+  <section class="card">
+    <h2>2. Upload replacement characters</h2>
+    <div class="grid">
+      <div>
+        <p>Character 1</p>
+        <label class="upload">
+          🐕<br>Black dog
+          <input type="file" id="dog1" accept="image/*">
+        </label>
+        <img id="preview1" class="preview" hidden>
+      </div>
+      <div>
+        <p>Character 2</p>
+        <label class="upload">
+          🐶<br>Chihuahua
+          <input type="file" id="dog2" accept="image/*">
+        </label>
+        <img id="preview2" class="preview" hidden>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Replacement settings</h2>
+    <p>Preserve original clothing, movements,
+    camera angles, background and audio.</p>
+    <p class="note">AI processing will be connected in a later development stage.</p>
+    <button id="replace" disabled>Replace Characters</button>
+    <div id="status">Upload a video and both character images to continue.</div>
+  </section>
+</main>
+
+<footer>DogSwap AI © 2026</footer>
+
+<script>
+const videoFile = document.getElementById('videoFile');
+const dog1 = document.getElementById('dog1');
+const dog2 = document.getElementById('dog2');
+const button = document.getElementById('replace');
+const status = document.getElementById('status');
+
+function preview(input, target, isVideo = false) {
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+    target.src = url;
+    target.hidden = false;
+    updateButton();
+  });
+}
+
+preview(videoFile, document.getElementById('videoPreview'), true);
+preview(dog1, document.getElementById('preview1'));
+preview(dog2, document.getElementById('preview2'));
+
+function updateButton() {
+  const ready = videoFile.files.length &&
+                dog1.files.length && dog2.files.length;
+  button.disabled = !ready;
+  status.textContent = ready
+    ? 'All files selected. AI engine connection is the next step.'
+    : 'Upload a video and both character images to continue.';
+}
+
+button.addEventListener('click', () => {
+  status.textContent =
+    'Your uploads are ready. AI processing has not yet been connected.';
+});
+</script>
+</body>
+</html>
